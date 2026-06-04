@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Gundi ♡</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #FFF0F5;
+            color: #2D1A24;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            opacity: 0.15;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10%  { opacity: 0.15; }
+            90%  { opacity: 0.15; }
+            100% { transform: translateY(-40px) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 660px;
+            margin: 0 auto;
+            padding: 70px 24px 90px;
+        }
+
+        /* ── Header ── */
+        .header { text-align: center; margin-bottom: 56px; }
+
+        .greeting {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 13px;
+            letter-spacing: 0.12em;
+            color: #C97A9A;
+            margin-bottom: 14px;
+        }
+
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            font-weight: 400;
+            color: #2D1A24;
+            line-height: 1.05;
+        }
+
+        .divider {
+            width: 50px;
+            height: 1px;
+            background: #C97A9A;
+            margin: 26px auto;
+            opacity: 0.4;
+        }
+
+        .apology {
+            font-size: 15px;
+            color: #6B3F57;
+            line-height: 1.8;
+            text-align: center;
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        /* ── Countdown ── */
+        .countdown-section {
+            background: #FFF5F8;
+            border: 1px solid #EFCFDC;
+            border-radius: 20px;
+            padding: 36px 28px;
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .countdown-label {
+            font-size: 11px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #C97A9A;
+            margin-bottom: 24px;
+        }
+
+        .countdown-grid {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-unit { display: flex; flex-direction: column; align-items: center; }
+
+        .countdown-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 50px;
+            font-weight: 600;
+            color: #2D1A24;
+            line-height: 1;
+            min-width: 66px;
+        }
+
+        .countdown-text {
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #B08898;
+            margin-top: 7px;
+        }
+
+        .countdown-sep {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            color: #F0C5D8;
+            margin-top: 4px;
+        }
+
+        .countdown-destination {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 16px;
+            color: #9A6B82;
+        }
+
+        /* ── Memory section ── */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 11px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #C97A9A;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .memories-grid { display: flex; flex-direction: column; gap: 14px; }
+
+        .memory-card {
+            background: #FFF5F8;
+            border: 1px solid #EFCFDC;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+        }
+
+        .memory-card:hover {
+            border-color: #C97A9A;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(201, 122, 154, 0.12);
+        }
+
+        .memory-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 22px;
+        }
+
+        .memory-header-left { display: flex; align-items: center; gap: 14px; }
+
+        .memory-icon { font-size: 22px; width: 36px; text-align: center; }
+
+        .memory-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            color: #2D1A24;
+        }
+
+        .memory-location { font-size: 11px; color: #B08898; margin-top: 3px; }
+
+        .memory-toggle {
+            font-size: 18px;
+            color: #C97A9A;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .memory-card.open .memory-toggle { transform: rotate(180deg); }
+
+        .memory-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 22px;
+        }
+
+        .memory-card.open .memory-body {
+            max-height: 320px;
+            padding: 0 22px 24px;
+        }
+
+        .memory-body-inner {
+            border-top: 1px solid #EFCFDC;
+            padding-top: 18px;
+        }
+
+        .memory-text {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 16px;
+            line-height: 1.85;
+            color: #4A2438;
+        }
+
+        /* ── Eyes section ── */
+        .eyes-section {
+            text-align: center;
+            margin-top: 64px;
+            padding: 0 12px;
+        }
+
+        .eyes-text {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 19px;
+            color: #6B3F57;
+            line-height: 1.75;
+            max-width: 430px;
+            margin: 0 auto 14px;
+        }
+
+        .eyes-note { font-size: 13px; color: #B08898; }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            margin-top: 64px;
+            padding-top: 40px;
+            border-top: 1px solid #EFCFDC;
+        }
+
+        .footer-text {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 18px;
+            color: #9A6B82;
+            line-height: 1.8;
+        }
+
+        .footer-sig {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #B08898;
+            letter-spacing: 0.08em;
+        }
+
+        @media (max-width: 480px) {
+            .name { font-size: 38px; }
+            .countdown-number { font-size: 36px; min-width: 48px; }
+            .countdown-sep { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="container">
+
+    <div class="header">
+        <div class="greeting">a note, for the morning 🌸</div>
+        <div class="name">Gundi.</div>
+        <div class="divider"></div>
+        <div class="apology">
+            I messed up last night. I was late, you were waiting, and that wasn't fair.<br>
+            I'm not going to over-explain it. I just want you to know I know.<br><br>
+            So instead of a sorry text, I made you something. Tap the memories.
+        </div>
+    </div>
+
+    <div class="countdown-section">
+        <div class="countdown-label">until I see you</div>
+        <div class="countdown-grid">
+            <div class="countdown-unit">
+                <div class="countdown-number" id="cd-days">—</div>
+                <div class="countdown-text">days</div>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-unit">
+                <div class="countdown-number" id="cd-hours">—</div>
+                <div class="countdown-text">hours</div>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-unit">
+                <div class="countdown-number" id="cd-mins">—</div>
+                <div class="countdown-text">minutes</div>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-unit">
+                <div class="countdown-number" id="cd-secs">—</div>
+                <div class="countdown-text">seconds</div>
+            </div>
+        </div>
+        <div class="countdown-destination">Jaipur 🌸♡</div>
+    </div>
+
+    <div class="section-title">💌 things I carry with me 💌</div>
+
+    <div class="memories-grid">
+
+        <div class="memory-card" onclick="toggleMemory(this)">
+            <div class="memory-header">
+                <div class="memory-header-left">
+                    <div class="memory-icon">🌊</div>
+                    <div>
+                        <div class="memory-title">The Dock</div>
+                        <div class="memory-location">Boston University &nbsp;·&nbsp; 11pm &nbsp;·&nbsp; Before everything</div>
+                    </div>
+                </div>
+                <div class="memory-toggle">↓</div>
+            </div>
+            <div class="memory-body">
+                <div class="memory-body-inner">
+                    <div class="memory-text">Two people pretending to just be friends. We talked about everything and nothing. Life, people, whatever came up. Somewhere between the laughter and the water, something shifted. I didn't say anything. But I felt it. That was the moment it was never going to be just friends.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="memory-card" onclick="toggleMemory(this)">
+            <div class="memory-header">
+                <div class="memory-header-left">
+                    <div class="memory-icon">🤍</div>
+                    <div>
+                        <div class="memory-title">The Massage</div>
+                        <div class="memory-location">When you were in pain and annoyed at the world</div>
+                    </div>
+                </div>
+                <div class="memory-toggle">↓</div>
+            </div>
+            <div class="memory-body">
+                <div class="memory-body-inner">
+                    <div class="memory-text">You were in pain, exhausted, irritated. I didn't say much — I just sat there and did the one thing I could. You didn't thank me that night. You texted me the next morning. That text meant more than you know.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="memory-card" onclick="toggleMemory(this)">
+            <div class="memory-header">
+                <div class="memory-header-left">
+                    <div class="memory-icon">🍕</div>
+                    <div>
+                        <div class="memory-title">Both Valentines</div>
+                        <div class="memory-location">Handmade gifts &nbsp;·&nbsp; Homemade pizza &nbsp;·&nbsp; Two years running</div>
+                    </div>
+                </div>
+                <div class="memory-toggle">↓</div>
+            </div>
+            <div class="memory-body">
+                <div class="memory-body-inner">
+                    <div class="memory-text">Two years, handmade gifts, because that's just us. We don't do generic. This year we made pizza and somehow that was the best part of it. You are the person I want to do the smallest, most ordinary things with.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="memory-card" onclick="toggleMemory(this)">
+            <div class="memory-header">
+                <div class="memory-header-left">
+                    <div class="memory-icon">🌅</div>
+                    <div>
+                        <div class="memory-title">Sunset Cliffs</div>
+                        <div class="memory-location">San Diego, CA &nbsp;·&nbsp; The standout moment</div>
+                    </div>
+                </div>
+                <div class="memory-toggle">↓</div>
+            </div>
+            <div class="memory-body">
+                <div class="memory-body-inner">
+                    <div class="memory-text">Disneyland was magic. Balboa Park was beautiful. But the moment I'll carry from that whole trip. I was looking at the view. And then I looked at you. And I forgot about the view.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="memory-card" onclick="toggleMemory(this)">
+            <div class="memory-header">
+                <div class="memory-header-left">
+                    <div class="memory-icon">🏡</div>
+                    <div>
+                        <div class="memory-title">Provincetown</div>
+                        <div class="memory-location">That perfect, warm Airbnb</div>
+                    </div>
+                </div>
+                <div class="memory-toggle">↓</div>
+            </div>
+            <div class="memory-body">
+                <div class="memory-body-inner">
+                    <div class="memory-text">That Airbnb felt like we built our own little world for a weekend. Warm, quiet, just us. Some trips you go to see things. That one we went to just be. I know this might sound like a lot, but I dream about ending up somewhere like that with you. A place that is ours. Warm and small and perfect. That is what I want. 🏡🤍</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="memory-card" onclick="toggleMemory(this)">
+            <div class="memory-header">
+                <div class="memory-header-left">
+                    <div class="memory-icon">✉️</div>
+                    <div>
+                        <div class="memory-title">The Birthday Letter</div>
+                        <div class="memory-location">The best gift anyone has ever given me</div>
+                    </div>
+                </div>
+                <div class="memory-toggle">↓</div>
+            </div>
+            <div class="memory-body">
+                <div class="memory-body-inner">
+                    <div class="memory-text">You wrote me a letter for my birthday. I have received gifts before. Nothing has come close to that. I have had a turbulent house my whole life. Never quite felt like I had a home. And then there was you. You feel like home. That is not something I say lightly, and it is not something I will ever forget.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="memory-card" onclick="toggleMemory(this)">
+            <div class="memory-header">
+                <div class="memory-header-left">
+                    <div class="memory-icon">🌹</div>
+                    <div>
+                        <div class="memory-title">The Red Dress</div>
+                        <div class="memory-location">Our first anniversary &nbsp;·&nbsp; Surprise dinner</div>
+                    </div>
+                </div>
+                <div class="memory-toggle">↓</div>
+            </div>
+            <div class="memory-body">
+                <div class="memory-body-inner">
+                    <div class="memory-text">You pulled off a surprise dinner for our first anniversary. And then you walked in wearing a red dress. I do not have a better way to say this: my heart stopped. It actually stopped. I think about that moment more than you know. You in that red dress is a memory I am keeping forever.</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="eyes-section">
+        <div class="eyes-text">✨ "And then there are your eyes. Big, expressive, honest. They give everything away before you've said a word. I have been a little obsessed with them since the dock." ✨</div>
+        <div class="eyes-note">you know which ones I mean 🥹</div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-text">
+            I know the distance is hard. I know the timings don't always work.<br>
+            I know last night was frustrating and I should have been there. 🥺<br><br>
+            But I want to make this work. I want to make us work.<br>
+            The missed calls, the time zones, the waiting. None of it changes that.<br><br>
+            You're worth every bit of the effort. Always. 💗<br><br>
+            Jaipur soon. 🌸♡
+        </div>
+        <div class="footer-sig">yours. D 🤍</div>
+    </div>
+
+</div>
+
+<script>
+    // ── Change this to your actual Jaipur date ──
+    const MEET_DATE = new Date('2026-06-30T00:00:00');
+
+    function updateCountdown() {
+        const diff = MEET_DATE - new Date();
+        if (diff <= 0) {
+            ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => {
+                document.getElementById(id).textContent = '0';
+            });
+            return;
+        }
+        const d = Math.floor(diff / 864e5);
+        const h = Math.floor((diff % 864e5) / 36e5);
+        const m = Math.floor((diff % 36e5) / 6e4);
+        const s = Math.floor((diff % 6e4) / 1e3);
+
+        document.getElementById('cd-days').textContent = d;
+        document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+        document.getElementById('cd-mins').textContent  = String(m).padStart(2,'0');
+        document.getElementById('cd-secs').textContent  = String(s).padStart(2,'0');
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    function toggleMemory(card) {
+        card.classList.toggle('open');
+    }
+
+    // Floating particles
+    const symbols = ['♡','✦','·','°','✿','◦','*'];
+    const pContainer = document.getElementById('particles');
+
+    function spawnParticle() {
+        const el = document.createElement('div');
+        el.className = 'particle';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = (Math.random() * 100) + 'vw';
+        el.style.fontSize = (Math.random() * 10 + 10) + 'px';
+        const dur = Math.random() * 14 + 10;
+        el.style.animationDuration = dur + 's';
+        el.style.animationDelay = (Math.random() * 4) + 's';
+        pContainer.appendChild(el);
+        setTimeout(() => el.remove(), (dur + 5) * 1000);
+    }
+
+    for (let i = 0; i < 10; i++) spawnParticle();
+    setInterval(spawnParticle, 1800);
+</script>
+
+</body>
+</html>
